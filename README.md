@@ -127,4 +127,6 @@ GitHub Actions runs compilation and unit tests on pushes to main/upgrade branche
 
 Sukriti Soni — AI & Data Science
 
+Project contact: sukritisoni825@gmail.com
+
 Original project source: [churn-prediction-app](https://github.com/pranavsoni13/churn-prediction-app), reused with permission.
