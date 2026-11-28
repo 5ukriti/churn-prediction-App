@@ -702,6 +702,8 @@ def render_documentation_page():
     )
 
     st.info("Tip: If Prediction shows a login warning, open Login / Sign Up first, create an account, then return to Prediction.")
+    st.markdown("**Project maintainer:** Sukriti Soni")
+    st.markdown("**Contact:** sukritisoni825@gmail.com")
 
 
 def render_auth_page():
