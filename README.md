@@ -123,6 +123,8 @@ GitHub Actions runs compilation and unit tests on pushes to main/upgrade branche
 - Gini feature importance is a global model statistic, not a causal or individual-level explanation. The dashboard's manually defined risk-factor list is illustrative.
 - Only load model artifacts from trusted sources.
 
-## Author
+## Project Maintainer
 
-Pranav Soni — AI & Data Science
+Sukriti Soni — AI & Data Science
+
+Original project source: [churn-prediction-app](https://github.com/pranavsoni13/churn-prediction-app), reused with permission.
