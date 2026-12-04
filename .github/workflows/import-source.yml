@@ -1,0 +1,29 @@
+name: Authorized one-time repository migration
+on:
+  push:
+    branches: [migration/import-source]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Import pinned source snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "1d008ea57410c62faf38207462bfd044c9a4496f"
+          git fetch --depth=1 https://github.com/pranavsoni13/churn-prediction-app.git cb5424a5c1b56b788834f9a0ccc622a509455050
+          test "$(git rev-parse FETCH_HEAD)" = "cb5424a5c1b56b788834f9a0ccc622a509455050"
+          git read-tree --reset -u FETCH_HEAD
+          test "$(git write-tree)" = "3727a3979149eefa6b791119e61c7c03ebd60116"
+          # Import CI separately through the authorized GitHub connection.
+          git rm --cached .github/workflows/ci.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import authorized source snapshot cb5424a (CI workflow to follow)"
+          git push origin HEAD:refs/heads/main
